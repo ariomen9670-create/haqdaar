@@ -153,6 +153,7 @@ Before you open a pull request, run what CI runs:
 | `npm run typecheck` | TypeScript types | No |
 | `npm run lint` | Code style and common mistakes | No |
 | `npm run build` | The site builds. It writes the files to `out/` and downloads fonts from Google | Yes |
+| `npm run sources:old` | Lists official sources checked more than 6 months ago, oldest first (warning only; pass `-- --months N` to change the threshold) | No |
 
 While you work, run only the tests you need:
 
