@@ -12,12 +12,11 @@ import ts from "typescript";
 const repo = path.resolve(import.meta.dirname, "..");
 
 function parseMonths(args) {
-  const index = args.indexOf("--months");
-  if (index === -1) return undefined;
-  const raw = args[index + 1];
+  if (args.length === 0) return undefined;
+  const [flag, raw] = args;
   const value = Number(raw);
-  if (!raw || !Number.isInteger(value) || value <= 0) {
-    console.error("Usage: npm run sources:old -- [--months <positive integer>]");
+  if (args.length !== 2 || flag !== "--months" || !/^\d{1,4}$/.test(raw) || value === 0) {
+    console.error("Usage: npm run sources:old -- [--months <1-9999>]");
     process.exit(2);
   }
   return value;
@@ -32,7 +31,7 @@ function stopOn(diagnostics) {
       getNewLine: () => "\n",
     }),
   );
-  process.exit(1);
+  throw new Error("Type check failed.");
 }
 
 function compileEntries(outDir) {

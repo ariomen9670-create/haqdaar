@@ -1,3 +1,5 @@
+import { spawnSync } from "node:child_process";
+import path from "node:path";
 import { describe, it, expect } from "vitest";
 import type { Scheme } from "@/lib/rules/types";
 import {
@@ -104,5 +106,30 @@ describe("old source detection", () => {
     expect(report).toContain("2 official source(s) checked before 2026-06-30");
     expect(report).toContain("2026-01-15  apy  https://pfrda.org.in/apy");
     expect(report).toContain("2026-06-01  pmjay  https://pmjay.gov.in/");
+  });
+});
+
+describe("old-sources CLI", () => {
+  const scriptPath = path.resolve(import.meta.dirname, "..", "scripts/old-sources.mjs");
+
+  it.each([
+    [["--months=3"]],
+    [["--month", "1"]],
+    [["3"]],
+    [["--months"]],
+    [["--months", "0"]],
+    [["--months", "0000"]],
+    [["--months", "1.5"]],
+    [["--months", "-3"]],
+    [["--months", "12400"]],
+    [["--months", "3", "extra"]],
+  ])("exits 2 with usage for invalid arguments %j", (args) => {
+    const result = spawnSync(process.execPath, [scriptPath, ...args], {
+      encoding: "utf8",
+    });
+    expect(result.status).toBe(2);
+    expect(result.stderr.trim()).toBe(
+      "Usage: npm run sources:old -- [--months <1-9999>]",
+    );
   });
 });

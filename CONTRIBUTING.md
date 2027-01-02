@@ -153,7 +153,6 @@ Before you open a pull request, run what CI runs:
 | `npm run typecheck` | TypeScript types | No |
 | `npm run lint` | Code style and common mistakes | No |
 | `npm run build` | The site builds. It writes the files to `out/` and downloads fonts from Google | Yes |
-| `npm run sources:old` | Lists official sources checked more than 6 months ago, oldest first (warning only; pass `-- --months N` to change the threshold) | No |
 
 While you work, run only the tests you need:
 
@@ -164,6 +163,8 @@ npm run test:watch                    # again after each change
 ```
 
 To look at the built site, run `python3 -m http.server -d out`.
+
+CI does not run `npm run sources:old`. Run it when reviewing sources to list official sources checked more than 6 months ago, oldest first (warning only; pass `-- --months <1-9999>` to change the threshold).
 
 On Windows the npm commands are the same. All five checks [have passed on Windows 11](https://github.com/sattiku/haqdaar/pull/97), but CI runs only on Linux.
 
